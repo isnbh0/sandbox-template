@@ -4,6 +4,9 @@ A place to turn ideas into small, independent projects with a coding agent.
 You can describe what you want in ordinary language; you do not need to choose
 the technology or know terminal commands.
 
+**Need your own copy?** Follow [SETUP.md](SETUP.md), or give its link to a
+coding agent and say, “Set this up for me.”
+
 ## Start here
 
 1. Open this folder in your coding agent.
