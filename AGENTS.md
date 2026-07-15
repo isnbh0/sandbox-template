@@ -55,11 +55,14 @@ pnpm create vite projects/<name> --template vanilla-ts
 
 1. Read the target project's README and nearest `AGENTS.md` before editing.
 2. Reuse what already exists and make the smallest change that solves the task.
-3. Keep secrets out of Git. Commit `.env.example`, never `.env`.
-4. Run the project's relevant format, lint, typecheck, test, and build commands.
-5. For non-trivial new logic, leave one small runnable check behind.
-6. Update the project README when setup, commands, behavior, or status changes.
-7. Update `projects/README.md` only when a project is created, renamed, or
+3. For non-trivial interaction or state design, consult `patterns/README.md`.
+   Pattern cards are optional: use one only when its "Choose when" criteria
+   match, and explain the choice in the handoff.
+4. Keep secrets out of Git. Commit `.env.example`, never `.env`.
+5. Run the project's relevant format, lint, typecheck, test, and build commands.
+6. For non-trivial new logic, leave one small runnable check behind.
+7. Update the project README when setup, commands, behavior, or status changes.
+8. Update `projects/README.md` only when a project is created, renamed, or
    archived.
 
 Run root hygiene checks with:

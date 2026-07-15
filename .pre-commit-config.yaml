@@ -13,3 +13,17 @@ repos:
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: template-tool-tests
+        name: test reusable template tools
+        entry: node --test .agents/skills/start-project/tests/color-lint.test.mjs tests/project-quality.test.mjs
+        language: system
+        pass_filenames: false
+        files: ^(\.agents/skills/start-project/(assets|tests)/|tools/run-project-quality\.mjs|tests/project-quality\.test\.mjs)
+      - id: project-quality-gates
+        name: run changed project quality gates
+        entry: node tools/run-project-quality.mjs
+        language: system
+        files: ^projects/[^/]+/

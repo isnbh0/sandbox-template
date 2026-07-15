@@ -1,0 +1,65 @@
+# Dual-lane structured input
+
+| | |
+| --- | --- |
+| **Classification** | Advanced |
+| **Problem** | Users need both a guided editor and an efficient way to import, generate, or bulk-edit structured data |
+| **Cost** | Two interfaces, synchronization, schema evolution, import safety, and additional accessibility work |
+
+## Choose when
+
+- The input is large, repetitive, nested, or commonly produced by another tool.
+- Some users need guidance while others benefit materially from bulk editing or
+  structured import and export.
+- The structured payload is a useful portable artifact outside the interface.
+
+## Avoid when
+
+- A short conventional form solves the task.
+- Structured editing would serve only hypothetical power users.
+- The team cannot maintain import compatibility and migrations.
+- The workflow would encourage users to send sensitive data to an external
+  service without a clear, informed choice.
+
+## Core contract
+
+Both lanes operate on one canonical, versioned data model. The guided lane edits
+validated fields. The artifact lane keeps raw input separate, then parses,
+validates, previews when necessary, and atomically applies only acceptable
+data. Export is produced from canonical state.
+
+An LLM prompt can be an optional interoperability aid, but the pattern must not
+depend on one model vendor. Copying or exporting a schema is preferable to
+embedding an AI service when the product does not otherwise need one.
+
+## Minimal implementation
+
+1. Define one canonical schema with a mature validation library.
+2. Derive validators, structured schema, examples, and prompt instructions from
+   that source where practical; do not hand-maintain equivalent schemas.
+3. Keep raw artifact text separate from the last valid canonical object.
+4. Parse, validate, and show actionable errors before applying an import.
+5. Include a payload version and migrations when saved artifacts must remain
+   usable across releases.
+6. Make import, export, replacement, cancellation, and recovery explicit and
+   keyboard-accessible.
+
+## Failure modes
+
+- Form state and artifact text becoming competing sources of truth.
+- Partially applying invalid data through a type assertion or permissive cast.
+- Schema, examples, prompts, and UI labels drifting apart.
+- Destructive imports without preview, undo, or confirmation.
+- Exposing private input to third-party LLMs or hard-coding one provider.
+- A code-oriented lane intimidating users who only need the guided path.
+
+## Verification
+
+- Round-trip canonical data through export and import.
+- Confirm invalid syntax and schema-invalid data leave canonical state intact.
+- Test older supported payload versions and unsupported future versions.
+- Edit both lanes in succession and confirm there is only one committed value.
+- Exercise keyboard navigation, focus movement, error association, cancellation,
+  and recovery.
+- Review prompt and external-link flows for sensitive fields and provider
+  neutrality.

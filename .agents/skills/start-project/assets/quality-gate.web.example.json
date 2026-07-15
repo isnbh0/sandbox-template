@@ -1,0 +1,24 @@
+{
+  "commands": [
+    {
+      "name": "format",
+      "run": ["pnpm", "run", "format:check"]
+    },
+    {
+      "name": "lint",
+      "run": ["pnpm", "run", "lint"]
+    },
+    {
+      "name": "typecheck",
+      "run": ["pnpm", "run", "typecheck"]
+    },
+    {
+      "name": "test",
+      "run": ["pnpm", "run", "test"]
+    },
+    {
+      "name": "colors",
+      "run": ["pnpm", "run", "check:colors"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tokens": {
+    "text.primary": "#1a1a1a",
+    "surface.page": "#ffffff",
+    "action.primary.text": {
+      "light": "#ffffff",
+      "dark": "#111111"
+    },
+    "action.primary.background": {
+      "light": "#0054dc",
+      "dark": "#8ab4ff"
+    }
+  },
+  "pairs": [
+    {
+      "label": "Body text",
+      "foreground": "text.primary",
+      "background": "surface.page",
+      "minimum": 4.5
+    },
+    {
+      "label": "Primary action",
+      "foreground": "action.primary.text",
+      "background": "action.primary.background",
+      "minimum": 4.5
+    }
+  ]
+}

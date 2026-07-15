@@ -30,6 +30,13 @@ Useful follow-ups:
 See the [project index](projects/README.md) for everything currently in this
 sandbox.
 
+## Pattern zoo
+
+The [pattern zoo](patterns/README.md) is a small catalog of optional design
+recipes for coding agents and people. Each card says when a pattern earns its
+complexity, when to avoid it, and how to verify it. The catalog is guidance,
+not a list of features every project should include.
+
 ## Technical setup
 
 You need Git and [pnpm](https://pnpm.io/installation). pnpm supports Windows,
@@ -61,16 +68,38 @@ Run the optional root hygiene checks with:
 uvx pre-commit run --all-files
 ```
 
-To run them automatically on commits:
+To install the commit gate:
 
 ```sh
 uv tool install pre-commit
 pre-commit install
 ```
 
+The gate runs repository hygiene checks, tests the reusable template tools when
+they change, and runs `.quality-gate.json` for every changed project. A
+TypeScript project's gate normally checks formatting, lint, strict types,
+tests, and custom color contrast. Each project owns its dependencies and exact
+commands.
+
+Run every project gate without committing:
+
+```sh
+node tools/run-project-quality.mjs --all
+```
+
 Repository conventions live in [AGENTS.md](AGENTS.md).
 Reusable workflows follow the open Agent Skills format under `.agents/skills/`;
 runtime-specific discovery paths are symlinks to the same canonical files.
+The start-project workflow also carries a zero-dependency color contrast
+checker. Visual projects with custom colors receive their own copy and a small
+manifest of the foreground/background pairs they render; the agent corrects
+failing combinations before handoff.
+
+To verify the reusable checker itself:
+
+```sh
+node --test .agents/skills/start-project/tests/color-lint.test.mjs tests/project-quality.test.mjs
+```
 
 ## License
 
