@@ -6,10 +6,6 @@
 | **Problem** | Users need both a guided editor and an efficient way to import, generate, or bulk-edit structured data |
 | **Risk prevented** | Competing sources of truth, partial destructive imports, schema drift, and inaccessible recovery from invalid input |
 | **Cost** | Two interfaces, synchronization, schema evolution, import safety, and additional accessibility work |
-| **Shelf life** | Evidence-backed heuristic with stable atomic-import and recovery outcomes |
-| **Evidence** | Structured-schema and accessible-validation standards plus recurring synchronization and destructive-import failures |
-| **Last reviewed** | 2026-07-15 |
-| **Review trigger** | The product no longer needs two input modes, schema tooling materially changes, or held-out evaluations show the guidance no longer improves import safety |
 
 ## Choose when
 
@@ -23,8 +19,7 @@
 - A short conventional form solves the task.
 - Structured editing would serve only hypothetical power users.
 - The team cannot maintain import compatibility and migrations.
-- The workflow would encourage users to send sensitive data to an external
-  service without a clear, informed choice.
+- Either input path would expose sensitive data outside the app.
 
 ## Core contract
 
@@ -32,12 +27,6 @@ Both lanes operate on one canonical, versioned data model. The guided lane edits
 validated fields. The artifact lane keeps raw input separate, then parses,
 validates, previews when necessary, and atomically applies only acceptable
 data. Export is produced from canonical state.
-
-An LLM prompt can be an optional interoperability aid, but do not add an
-external AI dependency when the product only needs a portable schema or
-artifact. A provider-specific integration is acceptable when it is an explicit
-product requirement and its privacy, secret, and portability consequences are
-handled.
 
 ## Minimal implementation
 
@@ -58,19 +47,18 @@ handled.
 - Partially applying invalid data through a type assertion or permissive cast.
 - Schema, examples, prompts, and UI labels drifting apart.
 - Destructive imports without preview, undo, or confirmation.
-- Exposing private input to a third-party service without a clear user choice.
+- Exposing private input outside the app without a clear user choice.
 - A code-oriented lane intimidating users who only need the guided path.
 
 ## Verification
 
 - Round-trip canonical data through export and import.
 - Confirm invalid syntax and schema-invalid data leave canonical state intact.
-- Test older supported payload versions and unsupported future versions.
+- When compatibility is promised, test older supported payload versions and
+  unsupported future versions.
 - Edit both lanes in succession and confirm there is only one committed value.
 - Exercise keyboard navigation, focus movement, error association, cancellation,
   and recovery.
-- Review prompt and external-service flows for sensitive fields, disclosure,
-  and secret handling.
 
 ## References
 

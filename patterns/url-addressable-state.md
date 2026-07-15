@@ -6,10 +6,6 @@
 | **Problem** | A user needs a link that reconstructs a meaningful application view or artifact |
 | **Risk prevented** | Links that leak private state, fail to reconstruct the intended view, or break browser history and navigation |
 | **Cost** | Serialization, validation, history semantics, compatibility, and privacy review |
-| **Shelf life** | Evidence-backed heuristic with stable reconstruction and privacy outcomes |
-| **Evidence** | WHATWG URL and HTML navigation standards plus recurring state-synchronization and privacy failure modes |
-| **Last reviewed** | 2026-07-15 |
-| **Review trigger** | Browser navigation standards, supported routing behavior, or the application's sharing and privacy model changes |
 
 ## Choose when
 
@@ -75,6 +71,3 @@ appears in browser history and copied links and must not be treated as secret.
 - The [HTML navigation and session history specification](https://html.spec.whatwg.org/multipage/nav-history-apis.html)
   defines the History API and browser navigation behavior this pattern must
   preserve.
-- [Mermaid Live](https://mermaid.live/) demonstrates a product where the artifact
-  itself is central to sharing, so encoding it in a URL fragment earns its added
-  complexity. It is an example, not a default for ordinary application state.

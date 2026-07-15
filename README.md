@@ -4,6 +4,8 @@ A place to turn ideas into small, independent projects with a coding agent.
 You can describe what you want in ordinary language; you do not need to choose
 the technology or know terminal commands.
 
+> **Status:** Experimental.
+
 **Need your own copy?** Follow [SETUP.md](SETUP.md), or give its link to a
 coding agent and say, “Set this up for me.”
 
@@ -25,8 +27,6 @@ Useful follow-ups:
 - “Change **[describe the result you want]**.”
 - “Explain what changed without technical jargon.”
 - “Check that everything still works.”
-- “Save a checkpoint before the next change.”
-- “Return this project to the last checkpoint.”
 
 See the [project index](projects/README.md) for everything currently in this
 sandbox.
@@ -35,8 +35,7 @@ sandbox.
 
 The [pattern zoo](patterns/README.md) is a small catalog of optional design
 recipes for coding agents and people. Each card says when a pattern earns its
-complexity, when to avoid it, and how to verify it. The catalog is guidance,
-not a list of features every project should include.
+complexity, when to avoid it, and how to verify it.
 
 ## Technical setup
 
@@ -89,18 +88,6 @@ node tools/run-project-quality.mjs --all
 ```
 
 Repository conventions live in [AGENTS.md](AGENTS.md).
-Reusable workflows follow the open Agent Skills format under `.agents/skills/`;
-runtime-specific discovery paths are symlinks to the same canonical files.
-The start-project workflow also carries a zero-dependency color contrast
-checker. Visual projects with custom colors receive their own copy and a small
-manifest of the foreground/background pairs they render; the agent corrects
-failing combinations before handoff.
-
-To verify the reusable tools and pattern governance:
-
-```sh
-node --test .agents/skills/start-project/tests/color-lint.test.mjs tests/project-quality.test.mjs tests/pattern-governance.test.mjs
-```
 
 ## License
 

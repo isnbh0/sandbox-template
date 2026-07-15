@@ -6,10 +6,6 @@
 | **Problem** | A preference, draft, or local working set should survive refresh without requiring an account |
 | **Risk prevented** | Accidental data loss, unsafe restoration of obsolete data, and false expectations of backup or synchronization |
 | **Cost** | Storage lifecycle, validation, migrations, quota handling, and recovery behavior |
-| **Shelf life** | Evidence-backed heuristic with stable recovery outcomes |
-| **Evidence** | Browser storage specifications and documented quota, eviction, and private-browsing behavior |
-| **Last reviewed** | 2026-07-15 |
-| **Review trigger** | Supported-browser storage behavior changes, the repository adds a remote data layer, or held-out evaluations show the guidance no longer improves recovery behavior |
 
 ## Choose when
 

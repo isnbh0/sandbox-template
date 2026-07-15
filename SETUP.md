@@ -5,11 +5,7 @@ creating an independent copy where you can make projects without changing the
 template repository.
 
 You can follow these steps yourself or give this page's link to a coding agent
-and say, “Set this up for me.” The agent needs file and terminal access; an
-ordinary chat without those capabilities cannot install files on your device.
-
-These steps use the latest version of the template. A link pinned to an older
-commit may not describe the latest version.
+with file and terminal access and say, “Set this up for me.”
 
 ## 1. Choose the copy
 
@@ -88,8 +84,7 @@ Then send:
 > change what you build; otherwise create a coherent first version and show me
 > how to use it.
 
-Setup is complete when the new workspace is open—not merely when its folder has
-been cloned.
+Setup is complete when the new workspace is open.
 
 ## Troubleshooting
 
