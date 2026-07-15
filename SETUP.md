@@ -84,8 +84,9 @@ the repository instructions and workflows are discovered.
 
 Then send:
 
-> Help me start a new project. Ask me one short question at a time and build the
-> smallest useful version.
+> Help me start a new project. Ask only if a missing answer would materially
+> change what you build; otherwise create a coherent first version and show me
+> how to use it.
 
 Setup is complete when the new workspace is open—not merely when its folder has
 been cloned.

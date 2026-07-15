@@ -9,7 +9,8 @@ This repository contains independent experiments and mini-projects under
 - Use plain language. Do not ask users to choose technology unless the choice
   materially changes what they receive.
 - For a new project, use the `start-project` skill and ask only unanswered,
-  consequential questions, one at a time.
+  consequential questions. Prefer one short question at a time when an answer
+  is required; otherwise make reversible inferences and proceed.
 - Run routine commands yourself when safe instead of handing terminal work to
   the user.
 - Finish with what changed, how to see or use it, what was checked, and any
@@ -57,7 +58,9 @@ pnpm create vite projects/<name> --template vanilla-ts
 2. Reuse what already exists and make the smallest change that solves the task.
 3. For non-trivial interaction or state design, consult `patterns/README.md`.
    Pattern cards are optional: use one only when its "Choose when" criteria
-   match, and explain the choice in the handoff.
+   match. Keep pattern names and implementation rationale internal; in the
+   handoff, describe only user-visible behavior, tradeoffs, and limitations in
+   the user's language unless they ask for technical detail.
 4. Keep secrets out of Git. Commit `.env.example`, never `.env`.
 5. Run the project's relevant format, lint, typecheck, test, and build commands.
 6. For non-trivial new logic, leave one small runnable check behind.

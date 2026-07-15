@@ -2,9 +2,14 @@
 
 | | |
 | --- | --- |
-| **Classification** | Situational |
+| **Applicability** | Situational |
 | **Problem** | A preference, draft, or local working set should survive refresh without requiring an account |
+| **Risk prevented** | Accidental data loss, unsafe restoration of obsolete data, and false expectations of backup or synchronization |
 | **Cost** | Storage lifecycle, validation, migrations, quota handling, and recovery behavior |
+| **Shelf life** | Evidence-backed heuristic with stable recovery outcomes |
+| **Evidence** | Browser storage specifications and documented quota, eviction, and private-browsing behavior |
+| **Last reviewed** | 2026-07-15 |
+| **Review trigger** | Supported-browser storage behavior changes, the repository adds a remote data layer, or held-out evaluations show the guidance no longer improves recovery behavior |
 
 ## Choose when
 
@@ -22,9 +27,10 @@
 
 ## Core contract
 
-Persisted data is a cache or local draft, not implicitly trusted application
-state. Read it through a versioned validation boundary and provide a safe path
-back to defaults.
+Persisted data is not implicitly trusted or guaranteed to be backed up. It may
+be the app's working record, but reads still pass through a versioned validation
+boundary, durability limits stay visible, and valuable user-authored data has a
+portable recovery path.
 
 Use `localStorage` for small preferences and modest serialized drafts. Use
 IndexedDB when the requirement includes larger collections, blobs, indexed
@@ -56,3 +62,13 @@ because it is more capable.
 - Exercise quota or write failures without breaking the main interaction.
 - Verify reset behavior and precedence with URL or server state.
 - Test multiple tabs when concurrent use is plausible.
+
+## References
+
+- [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API)
+  explains the synchronous, origin-scoped storage model used for small values.
+- [IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
+  covers asynchronous structured storage, indexes, and transactions.
+- [Storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+  documents best-effort persistence, quota failures, eviction, and private-mode
+  behavior that make recovery and honest durability claims necessary.

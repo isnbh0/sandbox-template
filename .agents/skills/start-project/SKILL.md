@@ -12,9 +12,10 @@ Turn the user's desired outcome into the smallest useful working project.
 Read the repository instructions, inspect `projects/README.md`, and check for a
 conflicting project path.
 
-Ask only questions whose answers materially change the result. Ask one short
-plain-language question at a time and skip anything the user already answered.
-Usually establish:
+Ask only questions whose answers materially change the result. When an answer
+is required, prefer one short plain-language question at a time. Skip anything
+the user already answered and infer reversible details from context. Usually
+establish:
 
 - what the user wants to accomplish and for whom;
 - the essential first-version behavior;
@@ -28,9 +29,10 @@ using the repository defaults.
 
 ## 2. Set the first-version boundary
 
-Briefly state the proposed project name, outcome, first-version scope, notable
-exclusions, and how success will be checked. Resolve only consequential
-ambiguity; otherwise proceed without another approval round.
+Set an internal boundary for the project name, outcome, first-version scope,
+notable exclusions, and how success will be checked. State it to the user when
+it resolves consequential ambiguity or prevents a likely surprise; otherwise
+proceed without another approval round.
 
 Use a short kebab-case directory name under `projects/`. Never overwrite an
 existing path.

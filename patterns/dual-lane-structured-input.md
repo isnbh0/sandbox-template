@@ -2,9 +2,14 @@
 
 | | |
 | --- | --- |
-| **Classification** | Advanced |
+| **Applicability** | Situational, high-cost |
 | **Problem** | Users need both a guided editor and an efficient way to import, generate, or bulk-edit structured data |
+| **Risk prevented** | Competing sources of truth, partial destructive imports, schema drift, and inaccessible recovery from invalid input |
 | **Cost** | Two interfaces, synchronization, schema evolution, import safety, and additional accessibility work |
+| **Shelf life** | Evidence-backed heuristic with stable atomic-import and recovery outcomes |
+| **Evidence** | Structured-schema and accessible-validation standards plus recurring synchronization and destructive-import failures |
+| **Last reviewed** | 2026-07-15 |
+| **Review trigger** | The product no longer needs two input modes, schema tooling materially changes, or held-out evaluations show the guidance no longer improves import safety |
 
 ## Choose when
 
@@ -28,13 +33,16 @@ validated fields. The artifact lane keeps raw input separate, then parses,
 validates, previews when necessary, and atomically applies only acceptable
 data. Export is produced from canonical state.
 
-An LLM prompt can be an optional interoperability aid, but the pattern must not
-depend on one model vendor. Copying or exporting a schema is preferable to
-embedding an AI service when the product does not otherwise need one.
+An LLM prompt can be an optional interoperability aid, but do not add an
+external AI dependency when the product only needs a portable schema or
+artifact. A provider-specific integration is acceptable when it is an explicit
+product requirement and its privacy, secret, and portability consequences are
+handled.
 
 ## Minimal implementation
 
-1. Define one canonical schema with a mature validation library.
+1. Define one canonical schema and choose validation tooling proportional to
+   its complexity.
 2. Derive validators, structured schema, examples, and prompt instructions from
    that source where practical; do not hand-maintain equivalent schemas.
 3. Keep raw artifact text separate from the last valid canonical object.
@@ -50,7 +58,7 @@ embedding an AI service when the product does not otherwise need one.
 - Partially applying invalid data through a type assertion or permissive cast.
 - Schema, examples, prompts, and UI labels drifting apart.
 - Destructive imports without preview, undo, or confirmation.
-- Exposing private input to third-party LLMs or hard-coding one provider.
+- Exposing private input to a third-party service without a clear user choice.
 - A code-oriented lane intimidating users who only need the guided path.
 
 ## Verification
@@ -61,5 +69,16 @@ embedding an AI service when the product does not otherwise need one.
 - Edit both lanes in succession and confirm there is only one committed value.
 - Exercise keyboard navigation, focus movement, error association, cancellation,
   and recovery.
-- Review prompt and external-link flows for sensitive fields and provider
-  neutrality.
+- Review prompt and external-service flows for sensitive fields, disclosure,
+  and secret handling.
+
+## References
+
+- [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) demonstrates a
+  portable way to describe and validate structured data independently of a
+  particular form implementation.
+- [WAI form validation guidance](https://www.w3.org/WAI/tutorials/forms/validation/)
+  covers actionable error identification and accessible recovery behavior.
+- [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
+  explains why validation belongs at the trust boundary and should use explicit
+  allowlists and semantic constraints where practical.

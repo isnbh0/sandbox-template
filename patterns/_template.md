@@ -2,9 +2,14 @@
 
 | | |
 | --- | --- |
-| **Classification** | Default, situational, advanced, or cautionary |
+| **Applicability** | Default, situational, or cautionary |
 | **Problem** | One sentence describing the user or product problem |
+| **Risk prevented** | The recurring costly failure or external constraint this card addresses |
 | **Cost** | The extra state, interfaces, dependencies, or maintenance introduced |
+| **Shelf life** | Enduring invariant, stable outcome contract, evidence-backed heuristic, or current-model scaffold |
+| **Evidence** | Standards, research, evaluation result, or recurring observed failure |
+| **Last reviewed** | YYYY-MM-DD |
+| **Review trigger** | The platform, model, evidence, or product change that should reopen this guidance |
 
 ## Choose when
 

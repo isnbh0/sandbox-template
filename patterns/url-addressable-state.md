@@ -2,9 +2,14 @@
 
 | | |
 | --- | --- |
-| **Classification** | Situational |
+| **Applicability** | Situational |
 | **Problem** | A user needs a link that reconstructs a meaningful application view or artifact |
+| **Risk prevented** | Links that leak private state, fail to reconstruct the intended view, or break browser history and navigation |
 | **Cost** | Serialization, validation, history semantics, compatibility, and privacy review |
+| **Shelf life** | Evidence-backed heuristic with stable reconstruction and privacy outcomes |
+| **Evidence** | WHATWG URL and HTML navigation standards plus recurring state-synchronization and privacy failure modes |
+| **Last reviewed** | 2026-07-15 |
+| **Review trigger** | Browser navigation standards, supported routing behavior, or the application's sharing and privacy model changes |
 
 ## Choose when
 
@@ -63,8 +68,13 @@ appears in browser history and copied links and must not be treated as secret.
 - Check the URL for sensitive fields and ensure default state stays compact.
 - Round-trip representative states through decode and encode.
 
-## Reference
+## References
 
-[Mermaid Live](https://mermaid.live/) demonstrates a product where the artifact
-itself is central to sharing, so encoding it in a URL fragment earns its added
-complexity. It is an example, not a default for ordinary application state.
+- The [WHATWG URL Standard](https://url.spec.whatwg.org/) defines parsing and
+  serialization behavior for URLs treated as application input.
+- The [HTML navigation and session history specification](https://html.spec.whatwg.org/multipage/nav-history-apis.html)
+  defines the History API and browser navigation behavior this pattern must
+  preserve.
+- [Mermaid Live](https://mermaid.live/) demonstrates a product where the artifact
+  itself is central to sharing, so encoding it in a URL fragment earns its added
+  complexity. It is an example, not a default for ordinary application state.

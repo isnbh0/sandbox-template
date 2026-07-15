@@ -12,12 +12,12 @@ coding agent and say, “Set this up for me.”
 1. Open this folder in your coding agent.
 2. Send a message like this:
 
-   > Help me start a new project. I want to **[describe your idea]**. Ask me one
-   > short question at a time, build the smallest useful version, and show me
-   > how to use it.
+   > Help me start a new project. I want to **[describe your idea]**. Ask only
+   > if a missing answer would materially change what you build, then create a
+   > coherent first version and show me how to use it.
 
-3. Answer the questions. The agent will create the project under `projects/`,
-   verify it, and explain how to open it.
+3. Answer any consequential question that comes up. The agent will create the
+   project under `projects/`, verify it, and explain how to open it.
 
 Useful follow-ups:
 
@@ -25,7 +25,8 @@ Useful follow-ups:
 - “Change **[describe the result you want]**.”
 - “Explain what changed without technical jargon.”
 - “Check that everything still works.”
-- “Undo only the changes from my last request.”
+- “Save a checkpoint before the next change.”
+- “Return this project to the last checkpoint.”
 
 See the [project index](projects/README.md) for everything currently in this
 sandbox.
@@ -95,10 +96,10 @@ checker. Visual projects with custom colors receive their own copy and a small
 manifest of the foreground/background pairs they render; the agent corrects
 failing combinations before handoff.
 
-To verify the reusable checker itself:
+To verify the reusable tools and pattern governance:
 
 ```sh
-node --test .agents/skills/start-project/tests/color-lint.test.mjs tests/project-quality.test.mjs
+node --test .agents/skills/start-project/tests/color-lint.test.mjs tests/project-quality.test.mjs tests/pattern-governance.test.mjs
 ```
 
 ## License
