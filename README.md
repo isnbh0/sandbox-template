@@ -1,21 +1,40 @@
 # Sandbox Template
 
-A small, reusable repository for independent experiments and mini-projects.
+A place to turn ideas into small, independent projects with a coding agent.
+You can describe what you want in ordinary language; you do not need to choose
+the technology or know terminal commands.
 
-## Requirements
+## Start here
 
-- Git
-- Node.js supported by the Vite version used by a project
-- [pnpm](https://pnpm.io/installation)
-- [uv](https://docs.astral.sh/uv/) when using Python or the optional root checks
+1. Open this folder in your coding agent.
+2. Send a message like this:
 
-pnpm supports Windows, macOS, and Linux. On Windows, its maintainers recommend
-installing it through npm or Corepack.
+   > Help me start a new project. I want to **[describe your idea]**. Ask me one
+   > short question at a time, build the smallest useful version, and show me
+   > how to use it.
 
-## Start a project
+3. Answer the questions. The agent will create the project under `projects/`,
+   verify it, and explain how to open it.
 
-Projects are self-contained; the repository is intentionally not a JavaScript
-workspace.
+Useful follow-ups:
+
+- “Show me the current project.”
+- “Change **[describe the result you want]**.”
+- “Explain what changed without technical jargon.”
+- “Check that everything still works.”
+- “Undo only the changes from my last request.”
+
+See the [project index](projects/README.md) for everything currently in this
+sandbox.
+
+## Technical setup
+
+You need Git and [pnpm](https://pnpm.io/installation). pnpm supports Windows,
+macOS, and Linux; its maintainers recommend npm or Corepack on Windows. Install
+[uv](https://docs.astral.sh/uv/) only when using Python or the optional root
+checks.
+
+To create the default TypeScript/Vite project manually:
 
 ```sh
 pnpm create vite projects/my-project --template vanilla-ts
@@ -24,8 +43,8 @@ pnpm install
 pnpm dev
 ```
 
-Use another TypeScript Vite template only when the project needs its framework.
-Commit each project's lockfile.
+Projects are self-contained; this repository is intentionally not a JavaScript
+workspace. Commit each project's lockfile.
 
 For a standalone Python script with dependencies:
 
@@ -33,28 +52,22 @@ For a standalone Python script with dependencies:
 uv run --with rich projects/my-script.py
 ```
 
-## Optional hygiene checks
+Run the optional root hygiene checks with:
 
 ```sh
 uvx pre-commit run --all-files
 ```
 
-To run them automatically on commits, install `pre-commit` as a tool and then
-install its Git hook:
+To run them automatically on commits:
 
 ```sh
 uv tool install pre-commit
 pre-commit install
 ```
 
-## Layout
-
-```text
-projects/
-  <project>/
-```
-
-See [AGENTS.md](AGENTS.md) for repository conventions.
+Repository conventions live in [AGENTS.md](AGENTS.md).
+Reusable workflows follow the open Agent Skills format under `.agents/skills/`;
+runtime-specific discovery paths are symlinks to the same canonical files.
 
 ## License
 

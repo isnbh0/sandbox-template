@@ -3,6 +3,21 @@
 This repository contains independent experiments and mini-projects under
 `projects/`. Keep the root small and reusable.
 
+## Working with users
+
+- Assume users may describe desired outcomes without technical vocabulary.
+- Use plain language. Do not ask users to choose technology unless the choice
+  materially changes what they receive.
+- For a new project, use the `start-project` skill and ask only unanswered,
+  consequential questions, one at a time.
+- Run routine commands yourself when safe instead of handing terminal work to
+  the user.
+- Finish with what changed, how to see or use it, what was checked, and any
+  meaningful limitation.
+- Get explicit approval before deleting user data, publishing or deploying,
+  sending external messages, spending money, or changing credentials or
+  external accounts.
+
 ## Project boundaries
 
 - Put all work in `projects/<name>/`.
@@ -44,6 +59,8 @@ pnpm create vite projects/<name> --template vanilla-ts
 4. Run the project's relevant format, lint, typecheck, test, and build commands.
 5. For non-trivial new logic, leave one small runnable check behind.
 6. Update the project README when setup, commands, behavior, or status changes.
+7. Update `projects/README.md` only when a project is created, renamed, or
+   archived.
 
 Run root hygiene checks with:
 
